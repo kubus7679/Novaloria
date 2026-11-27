@@ -32,7 +32,7 @@ See the [v0.0.3 release notes](Docs/releases/0.0.3.md) for the latest changes.
 
 ## Using the Novaloria Atlas mod
 
-The graphics mod is maintained in the separate [`freecol-mods`](../freecol-mods) repository. See its [README](../freecol-mods/Mods/README.md) for the current `NovaloriaAtlas.zip` and build instructions.
+The graphics mod is maintained in the separate `freecol-mods` repository next to this checkout (`../freecol-mods`). Its `Mods/README.md` documents the current `NovaloriaAtlas.zip` and build instructions.
 
 1. Download `NovaloriaAtlas.zip` from `freecol-mods` and place it in your FreeCol installation's `data/mods/` folder or in `~/Library/Application Support/freecol/mods/`.
 2. In Novaloria, open **Mods** and select the FreeCol installation folder containing `FreeCol.jar` and `data/`.
