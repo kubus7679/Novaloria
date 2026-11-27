@@ -17,9 +17,7 @@ final class MapPerformanceTests: XCTestCase {
             throw XCTSkip("Set NOVALORIA_MAP_BENCHMARK=1 to run the map benchmark.")
         }
 
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
-        let atlas = root.appendingPathComponent("Mods/NovaloriaAtlas", isDirectory: true)
+        let atlas = try XCTUnwrap(NewGameTests.atlasFixtureURL(), "Novaloria Atlas mod is not available")
         let temporary = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let mods = temporary.appendingPathComponent("data/mods", isDirectory: true)
         try FileManager.default.createDirectory(at: mods, withIntermediateDirectories: true)

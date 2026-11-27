@@ -32,11 +32,13 @@ See the [v0.0.3 release notes](Docs/releases/0.0.3.md) for the latest changes.
 
 ## Using the Novaloria Atlas mod
 
-1. Download [`NovaloriaAtlas.zip`](Mods/NovaloriaAtlas.zip) and place it in your FreeCol installation's `data/mods/` folder or in `~/Library/Application Support/freecol/mods/`.
+The graphics mod is maintained in the separate [`freecol-mods`](../freecol-mods) repository. See its [README](../freecol-mods/Mods/README.md) for the current `NovaloriaAtlas.zip` and build instructions.
+
+1. Download `NovaloriaAtlas.zip` from `freecol-mods` and place it in your FreeCol installation's `data/mods/` folder or in `~/Library/Application Support/freecol/mods/`.
 2. In Novaloria, open **Mods** and select the FreeCol installation folder containing `FreeCol.jar` and `data/`.
 3. Enable **Novaloria Atlas**.
 
-The Atlas replaces artwork for the map, units, settlements, goods, and Colopedia. Rule-changing mods affect new local games; when connected to a server, the server determines the game rules. See [`Mods/README.md`](Mods/README.md) for details.
+The Atlas replaces artwork for the map, units, settlements, goods, and Colopedia. Rule-changing mods affect new local games; when connected to a server, the server determines the game rules.
 
 ## Requirements
 

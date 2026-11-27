@@ -6,6 +6,19 @@ import NovaloriaClient
 @testable import Novaloria
 
 final class NewGameTests: XCTestCase {
+    /// The Atlas mod now lives in the separate `freecol-mods` repository next to Novaloria.
+    static func atlasFixtureURL() -> URL? {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let candidates = [
+            ProcessInfo.processInfo.environment["NOVALORIA_ATLAS_PATH"].map { URL(fileURLWithPath: $0) },
+            root.deletingLastPathComponent()
+                .appendingPathComponent("freecol-mods/Mods/NovaloriaAtlas", isDirectory: true),
+            root.appendingPathComponent("Mods/NovaloriaAtlas", isDirectory: true),
+        ].compactMap { $0 }
+        return candidates.first { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
     private func fixture() throws -> URL {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         for folder in ["data/rules/classic", "data/rules/freecol", "data/strings", "data/base"] {
@@ -290,18 +303,14 @@ final class NewGameTests: XCTestCase {
     }
 
     func testAtlasFiguresUseOneLogicalSizeAcrossProfessionsAndRoles() throws {
+        let atlas = try XCTUnwrap(Self.atlasFixtureURL(), "Novaloria Atlas mod is not available")
         let directory = try fixture()
         defer { try? FileManager.default.removeItem(at: directory) }
         let mods = directory.appendingPathComponent("data/mods", isDirectory: true)
         try FileManager.default.createDirectory(at: mods, withIntermediateDirectories: true)
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
         let modID = "novaloria-figure-test-\(UUID().uuidString)"
         let installedAtlas = mods.appendingPathComponent(modID, isDirectory: true)
-        try FileManager.default.copyItem(
-            at: root.appendingPathComponent("Mods/NovaloriaAtlas", isDirectory: true),
-            to: installedAtlas
-        )
+        try FileManager.default.copyItem(at: atlas, to: installedAtlas)
         try "<mod id=\"\(modID)\"/>".write(
             to: installedAtlas.appendingPathComponent("mod.xml"), atomically: true, encoding: .utf8
         )
